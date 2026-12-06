@@ -15,8 +15,8 @@ The built-in profiles optimize responses for the terminal context (lack of suppo
 To disable profiles, switch to the `disabled` profile with the `/profile` command.
 
 To create a custom profile without reinstalling the application, add your `.md` file to your local configuration directory:
-> * **Linux & macOS:** `~/.config/takakia/profiles/`
-> * **Windows:** `%APPDATA%\takakia\profiles\`
+* **Linux & macOS:** `~/.config/takakia/profiles/`
+* **Windows:** `%APPDATA%\takakia\profiles\`
 Or you can place your custom profiles inside the `src/takakia/profiles/` directory in the source folder before running the installation script.
 
 ## Commands
