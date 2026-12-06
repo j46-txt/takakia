@@ -6,36 +6,20 @@ By minimizing external dependencies and using direct, stateless HTTP streaming a
 
 The project intentionally prioritizes simplicity and efficiency. As a result, it currently does not support file or image attachments, and conversation history is limited to a bounded sliding window to keep resource usage predictable on modest systems.
 
-## Features
-
-* Sliding-window context truncation for low-spec hardware
-* Direct Gemini and OpenAI-compatible API streaming
-* Multi-provider support with in-session swapping
-* Per-provider model caching and discovery
-* Interactive configuration setup wizard
-* Dynamic system prompt profile switching
-* Terminal REPL with input history and slash-commands
-* English and Brazilian Portuguese localization
-* Secure configuration handling with strict file permissions (`0o600`) and background logging
-
 ## Profiles
 
-Profiles are optional system prompts that adjust how the AI approaches your requests.
+Profiles are Markdown files with system prompts optional system prompts.
 
-All profiles optimize responses for the terminal context, addressing limitations such as the lack of support for LaTeX and other math formatting systems.
+The built-in profiles optimize responses for the terminal context (lack of support for math formatting systems, for example).
 
-To disable profile instructions and interact with the model using only your prompts, switch to the `disabled` profile with the `/profile` command.
+To disable profiles, switch to the `disabled` profile with the `/profile` command.
 
-> [!TIP]
-> Profiles are plain Markdown files containing system prompts. To create your own custom workflows without reinstalling the application, simply add a new `.md` file to your local configuration directory:
+To create a custom profile without reinstalling the application, add your `.md` file to your local configuration directory:
 > * **Linux & macOS:** `~/.config/takakia/profiles/`
 > * **Windows:** `%APPDATA%\takakia\profiles\`
-> 
-> Alternatively, you can place your custom profiles inside the `src/takakia/profiles/` directory in the source folder before running the installation script.
+Or you can place your custom profiles inside the `src/takakia/profiles/` directory in the source folder before running the installation script.
 
 ## Commands
-
-Inside the chat loop, type `/` followed by one of these commands to control your session:
 
 * `/help` - Displays the command syntax mapping ledger.
 * `/clear` - Wipes conversational history and resets the terminal screen.
@@ -63,15 +47,13 @@ Inside the chat loop, type `/` followed by one of these commands to control your
 
 ## About
 
-Modern web-based LLM interfaces often impose heavy memory and CPU overhead on older, low-spec machines, **Takakia** aims to solve this, providing an accessible AI chat interface directly from the terminal (with some limitations).
+Modern web-based LLM interfaces impose heavy memory and CPU overhead on very old, low-spec machines, **Takakia** aims to solve this, providing an accessible AI chat interface directly from the terminal (with some limitations).
 
-This project was originally built as a personal tool to support my workflow on an old laptop. Contributions, issues, and pull requests are welcome.
+This project was originally built as a personal tool to support my workflow on an old laptop.
 
 ---
 
 ## How to Run and Test
-
-Follow these steps to set up and run `takakia` on your machine:
 
 ### Prerequisites
 * **Python 3.9 or higher** installed.
